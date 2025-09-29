@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wind Farm Energy Estimation - Renewexpert</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <div class="back-button">
+                <a href="/" class="back-link">← Back to Home</a>
+            </div>
+            <h1>🌬️ Wind Farm Energy Estimation</h1>
+            <p>Estimate annual energy production and capacity factors for wind farms</p>
+        </header>
+
+        <div class="estimation-section">
+            <div class="input-section">
+                <h2>Wind Farm Parameters</h2>
+                <div class="estimation-form">
+                    <div class="form-group">
+                        <label for="numTurbines">Number of Turbines</label>
+                        <input type="number" id="numTurbines" step="1" placeholder="e.g., 20" value="20">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="turbineCapacity">Turbine Capacity (MW)</label>
+                        <input type="number" id="turbineCapacity" step="0.1" placeholder="e.g., 3.0" value="3.0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rotorDiameter">Rotor Diameter (m)</label>
+                        <input type="number" id="rotorDiameter" step="0.1" placeholder="e.g., 120" value="120">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="hubHeight">Hub Height (m)</label>
+                        <input type="number" id="hubHeight" step="0.1" placeholder="e.g., 100" value="100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="averageWindSpeed">Average Wind Speed (m/s)</label>
+                        <input type="number" id="averageWindSpeed" step="0.1" placeholder="e.g., 8.5" value="8.5">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="windShearExponent">Wind Shear Exponent</label>
+                        <input type="number" id="windShearExponent" step="0.01" placeholder="e.g., 0.15" value="0.15">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="availability">Availability Factor (%)</label>
+                        <input type="number" id="availability" step="0.1" placeholder="e.g., 95" value="95">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="wakeLoss">Wake Loss (%)</label>
+                        <input type="number" id="wakeLoss" step="0.1" placeholder="e.g., 8" value="8">
+                    </div>
+                    
+                    <button id="calculateBtn" class="calculate-button">Calculate Energy Production</button>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <h2>Energy Production Results</h2>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Total Capacity</h3>
+                        <div class="result-value" id="totalCapacity">-</div>
+                        <div class="result-unit">MW</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Annual Energy Production</h3>
+                        <div class="result-value" id="annualEnergy">-</div>
+                        <div class="result-unit">GWh/year</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Capacity Factor</h3>
+                        <div class="result-value" id="capacityFactor">-</div>
+                        <div class="result-unit">%</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Specific Yield</h3>
+                        <div class="result-value" id="specificYield">-</div>
+                        <div class="result-unit">kWh/m²/year</div>
+                    </div>
+                </div>
+                
+                <div class="detailed-results">
+                    <h3>Detailed Analysis</h3>
+                    <div id="detailedResults">
+                        <p>• Enter parameters to see detailed energy analysis</p>
+                        <p>• Results include wake losses and availability factors</p>
+                        <p>• Capacity factor indicates wind resource quality</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>Wind Farm Energy Estimation</h2>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3>Capacity Factor</h3>
+                    <p>Ratio of actual energy production to maximum possible production. Higher values indicate better wind resources.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Wake Effects</h3>
+                    <p>Wind turbines create wakes that reduce wind speed for downstream turbines, affecting overall farm efficiency.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Availability</h3>
+                    <p>Percentage of time turbines are operational, accounting for maintenance, repairs, and grid constraints.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Specific Yield</h3>
+                    <p>Energy production per unit swept area, useful for comparing different turbine technologies.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/js/wind-farm-energy-estimation.js"></script>
+</body>
+</html>

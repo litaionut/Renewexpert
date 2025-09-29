@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wind Speed Estimation - Renewexpert</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <div class="back-button">
+                <a href="/" class="back-link">← Back to Home</a>
+            </div>
+            <h1>💨 Wind Speed Estimation</h1>
+            <p>Estimate wind speeds at different heights using various meteorological models</p>
+        </header>
+
+        <div class="estimation-section">
+            <div class="input-section">
+                <h2>Input Parameters</h2>
+                <div class="estimation-form">
+                    <div class="form-group">
+                        <label for="referenceHeight">Reference Height (m)</label>
+                        <input type="number" id="referenceHeight" step="0.1" placeholder="e.g., 10" value="10">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="referenceWindSpeed">Reference Wind Speed (m/s)</label>
+                        <input type="number" id="referenceWindSpeed" step="0.1" placeholder="e.g., 8.5">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="targetHeight">Target Height (m)</label>
+                        <input type="number" id="targetHeight" step="0.1" placeholder="e.g., 100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="surfaceRoughness">Surface Roughness Length (m)</label>
+                        <select id="surfaceRoughness">
+                            <option value="0.0002">Open water (0.0002)</option>
+                            <option value="0.03">Open terrain (0.03)</option>
+                            <option value="0.1">Farmland with buildings (0.1)</option>
+                            <option value="0.4">Suburban areas (0.4)</option>
+                            <option value="1.0">Urban areas (1.0)</option>
+                            <option value="2.0">Forest (2.0)</option>
+                            <option value="custom">Custom value</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" id="customRoughnessGroup" style="display: none;">
+                        <label for="customRoughness">Custom Roughness Length (m)</label>
+                        <input type="number" id="customRoughness" step="0.001" placeholder="e.g., 0.05">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="atmosphericStability">Atmospheric Stability</label>
+                        <select id="atmosphericStability">
+                            <option value="neutral">Neutral</option>
+                            <option value="stable">Stable</option>
+                            <option value="unstable">Unstable</option>
+                        </select>
+                    </div>
+                    
+                    <button id="calculateBtn" class="calculate-button">Estimate Wind Speed</button>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <h2>Wind Speed Estimation Results</h2>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Logarithmic Law</h3>
+                        <div class="result-value" id="logarithmicResult">-</div>
+                        <div class="result-unit">m/s</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Power Law</h3>
+                        <div class="result-value" id="powerLawResult">-</div>
+                        <div class="result-unit">m/s</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Monin-Obukhov</h3>
+                        <div class="result-value" id="moninObukhovResult">-</div>
+                        <div class="result-unit">m/s</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Average Estimate</h3>
+                        <div class="result-value" id="averageResult">-</div>
+                        <div class="result-unit">m/s</div>
+                    </div>
+                </div>
+                
+                <div class="wind-profile">
+                    <h3>Wind Profile Visualization</h3>
+                    <div class="profile-chart" id="windProfileChart">
+                        <div class="chart-placeholder">
+                            <p>Wind speed profile will be displayed here</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="analysis-section">
+                    <h3>Analysis & Recommendations</h3>
+                    <div id="analysisResults">
+                        <p>• Enter parameters to see wind speed analysis</p>
+                        <p>• Different models provide varying estimates</p>
+                        <p>• Consider site-specific conditions for accuracy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>Wind Speed Estimation Methods</h2>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3>Logarithmic Law</h3>
+                    <p>Based on atmospheric boundary layer theory, accounts for surface roughness and atmospheric stability.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Power Law</h3>
+                    <p>Empirical relationship using wind shear exponent, commonly used in wind energy applications.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Monin-Obukhov</h3>
+                    <p>Advanced model considering atmospheric stability effects on wind profile.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Surface Roughness</h3>
+                    <p>Critical parameter affecting wind speed profiles, varies with terrain characteristics.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="formula-section">
+            <h2>Calculation Methods</h2>
+            <div class="formula-cards">
+                <div class="formula-card">
+                    <h3>Logarithmic Law</h3>
+                    <div class="formula">
+                        <p><strong>U(z) = U(z₀) × ln(z/z₀) / ln(z_ref/z₀)</strong></p>
+                        <p>Where z₀ is surface roughness length</p>
+                    </div>
+                </div>
+                <div class="formula-card">
+                    <h3>Power Law</h3>
+                    <div class="formula">
+                        <p><strong>U(z) = U(z_ref) × (z/z_ref)^α</strong></p>
+                        <p>Where α is the wind shear exponent (typically 0.1-0.3)</p>
+                    </div>
+                </div>
+                <div class="formula-card">
+                    <h3>Monin-Obukhov</h3>
+                    <div class="formula">
+                        <p><strong>U(z) = (u*/κ) × [ln(z/z₀) - ψ(z/L)]</strong></p>
+                        <p>Where u* is friction velocity, κ is von Kármán constant, ψ is stability function</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/js/wind-speed-estimation.js"></script>
+</body>
+</html>

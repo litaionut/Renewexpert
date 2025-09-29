@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coordinate Conversion - Renewexpert</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <div class="back-button">
+                <a href="/" class="back-link">← Back to Home</a>
+            </div>
+            <h1>🗺️ Coordinate Conversion</h1>
+            <p>Convert between different coordinate systems for renewable energy site analysis</p>
+        </header>
+
+        <div class="conversion-section">
+            <div class="input-section">
+                <h2>Input Coordinates</h2>
+                <div class="coordinate-form">
+                    <div class="form-group">
+                        <label for="inputType">From:</label>
+                        <select id="inputType">
+                            <option value="latlon">Latitude/Longitude (Decimal Degrees)</option>
+                            <option value="utm">UTM (Universal Transverse Mercator)</option>
+                            <option value="mgrs">MGRS (Military Grid Reference System)</option>
+                            <option value="stateplane">State Plane Coordinate System</option>
+                        </select>
+                    </div>
+                    
+                    <div class="coordinate-inputs" id="coordinateInputs">
+                        <!-- Dynamic inputs will be inserted here -->
+                    </div>
+                    
+                    <button id="convertBtn" class="convert-button">Convert Coordinates</button>
+                </div>
+            </div>
+
+            <div class="output-section">
+                <h2>Converted Coordinates</h2>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Latitude/Longitude</h3>
+                        <div class="result-value" id="latlonResult">-</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>UTM</h3>
+                        <div class="result-value" id="utmResult">-</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>MGRS</h3>
+                        <div class="result-value" id="mgrsResult">-</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>State Plane</h3>
+                        <div class="result-value" id="stateplaneResult">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>About Coordinate Systems</h2>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3>Latitude/Longitude</h3>
+                    <p>Geographic coordinate system using angular measurements. Essential for global positioning and mapping.</p>
+                </div>
+                <div class="info-card">
+                    <h3>UTM</h3>
+                    <p>Universal Transverse Mercator - Projected coordinate system commonly used in surveying and engineering.</p>
+                </div>
+                <div class="info-card">
+                    <h3>MGRS</h3>
+                    <p>Military Grid Reference System - Used for precise location referencing in military and civilian applications.</p>
+                </div>
+                <div class="info-card">
+                    <h3>State Plane</h3>
+                    <p>State Plane Coordinate System - Used for large-scale mapping in the United States.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/js/coordinate-conversion.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .app-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+        
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .app-card.clickable {
+            cursor: pointer;
+        }
+        
+        .app-card.clickable:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-left-color: #4CAF50;
+        }
+        
+        .app-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .app-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .app-description {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .app-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .status-available {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-coming-soon {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .welcome-message {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            color: white;
+            text-align: center;
+        }
+        
+        .welcome-message h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .welcome-message p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .apps-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .app-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Renewexpert</h1>
+            <p>Your Comprehensive Renewable Energy Expert Platform</p>
+        </div>
+        
+        <div class="welcome-message">
+            <h2>Welcome to Renewexpert!</h2>
+            <p>This is the central hub where all our renewable energy applications are displayed. 
+               Explore our suite of tools designed to help you analyze, optimize, and understand renewable energy systems.</p>
+        </div>
+        
+        <div class="apps-grid">
+            {% for app in apps %}
+            <div class="app-card {% if app.url %}clickable{% endif %}" {% if app.url %}onclick="window.location.href='{{ app.url }}'"{% endif %}>
+                <span class="app-icon">{{ app.icon }}</span>
+                <div class="app-name">{{ app.name }}</div>
+                <div class="app-description">{{ app.description }}</div>
+                <span class="app-status {% if app.status == 'Available' %}status-available{% else %}status-coming-soon{% endif %}">
+                    {{ app.status }}
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

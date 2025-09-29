@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ice Throw Calculator - Renewexpert</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <div class="back-button">
+                <a href="/" class="back-link">← Back to Home</a>
+            </div>
+            <h1>🧊 Ice Throw Calculator</h1>
+            <p>Calculate ice throw distances and safety zones for wind turbines</p>
+        </header>
+
+        <div class="calculator-section">
+            <div class="input-section">
+                <h2>Turbine Parameters</h2>
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label for="rotorDiameter">Rotor Diameter (m)</label>
+                        <input type="number" id="rotorDiameter" step="0.1" placeholder="e.g., 120">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="hubHeight">Hub Height (m)</label>
+                        <input type="number" id="hubHeight" step="0.1" placeholder="e.g., 100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="windSpeed">Wind Speed (m/s)</label>
+                        <input type="number" id="windSpeed" step="0.1" placeholder="e.g., 12">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tipSpeedRatio">Tip Speed Ratio</label>
+                        <input type="number" id="tipSpeedRatio" step="0.1" placeholder="e.g., 7" value="7">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="iceThickness">Ice Thickness (mm)</label>
+                        <input type="number" id="iceThickness" step="0.1" placeholder="e.g., 5">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="iceDensity">Ice Density (kg/m³)</label>
+                        <input type="number" id="iceDensity" step="1" placeholder="e.g., 917" value="917">
+                    </div>
+                    
+                    <button id="calculateBtn" class="calculate-button">Calculate Ice Throw</button>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <h2>Ice Throw Analysis</h2>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Maximum Throw Distance</h3>
+                        <div class="result-value" id="maxDistance">-</div>
+                        <div class="result-unit">meters</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Blade Tip Speed</h3>
+                        <div class="result-value" id="tipSpeed">-</div>
+                        <div class="result-unit">m/s</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Ice Mass</h3>
+                        <div class="result-value" id="iceMass">-</div>
+                        <div class="result-unit">kg</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Safety Zone Radius</h3>
+                        <div class="result-value" id="safetyZone">-</div>
+                        <div class="result-unit">meters</div>
+                    </div>
+                </div>
+                
+                <div class="safety-warning">
+                    <h3>⚠️ Safety Recommendations</h3>
+                    <div id="safetyRecommendations">
+                        <p>• Maintain minimum safety distance from turbine</p>
+                        <p>• Consider ice detection systems</p>
+                        <p>• Implement de-icing measures during winter</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>About Ice Throw Analysis</h2>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3>Ice Formation</h3>
+                    <p>Ice can form on wind turbine blades during cold, humid conditions, creating safety hazards when thrown.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Throw Distance</h3>
+                    <p>Ice pieces can be thrown significant distances due to centrifugal forces from blade rotation.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Safety Zones</h3>
+                    <p>Establishing proper safety zones around turbines is crucial for protecting personnel and equipment.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Mitigation</h3>
+                    <p>Various strategies including de-icing systems and operational protocols can reduce ice throw risks.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="formula-section">
+            <h2>Calculation Methodology</h2>
+            <div class="formula-card">
+                <h3>Ice Throw Distance Formula</h3>
+                <div class="formula">
+                    <p><strong>d = (v² × sin(2θ)) / g</strong></p>
+                    <p>Where:</p>
+                    <ul>
+                        <li><strong>d</strong> = Throw distance (m)</li>
+                        <li><strong>v</strong> = Blade tip speed (m/s)</li>
+                        <li><strong>θ</strong> = Release angle (typically 45° for maximum distance)</li>
+                        <li><strong>g</strong> = Gravitational acceleration (9.81 m/s²)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/js/ice-throw-calculator.js"></script>
+</body>
+</html>
