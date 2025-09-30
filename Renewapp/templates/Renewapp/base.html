@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
+    <title>{% block title %}{{ page_title|default:"RenewExpert - Professional Renewable Energy Analysis Tools" }}{% endblock %}</title>
+    <meta name="title" content="{% block meta_title %}{{ page_title|default:"RenewExpert - Professional Renewable Energy Analysis Tools" }}{% endblock %}">
+    <meta name="description" content="{% block meta_description %}{{ page_description|default:"Professional renewable energy analysis platform with specialized tools for wind and solar energy calculations" }}{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}{{ page_keywords|default:"renewable energy calculator, wind energy analysis, solar power estimation, renewable energy tools" }}{% endblock %}">
+    <meta name="author" content="RenewExpert">
+    <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:url" content="{% block og_url %}https://renewexpert.com{{ request.path }}{% endblock %}">
+    <meta property="og:title" content="{% block og_title %}{{ page_title|default:"RenewExpert - Professional Renewable Energy Analysis Tools" }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ page_description|default:"Professional renewable energy analysis platform with specialized tools for wind and solar energy calculations" }}{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}https://renewexpert.com/static/images/renewexpert-og-image.jpg{% endblock %}">
+    <meta property="og:site_name" content="RenewExpert">
+    <meta property="og:locale" content="en_US">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="{% block twitter_url %}https://renewexpert.com{{ request.path }}{% endblock %}">
+    <meta property="twitter:title" content="{% block twitter_title %}{{ page_title|default:"RenewExpert - Professional Renewable Energy Analysis Tools" }}{% endblock %}">
+    <meta property="twitter:description" content="{% block twitter_description %}{{ page_description|default:"Professional renewable energy analysis platform with specialized tools for wind and solar energy calculations" }}{% endblock %}">
+    <meta property="twitter:image" content="{% block twitter_image %}https://renewexpert.com/static/images/renewexpert-twitter-image.jpg{% endblock %}">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{% block canonical_url %}https://renewexpert.com{{ request.path }}{% endblock %}">
+    
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" style="display: none;">
+        <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <a itemprop="item" href="https://renewexpert.com/">
+                    <span itemprop="name">Home</span>
+                </a>
+                <meta itemprop="position" content="1" />
+            </li>
+            {% block breadcrumb_items %}{% endblock %}
+        </ol>
+    </nav>
+    
+    <!-- Structured Data -->
+    {% block structured_data %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "{% block schema_type %}WebPage{% endblock %}",
+        "name": "{{ page_title|default:'RenewExpert - Professional Renewable Energy Analysis Tools' }}",
+        "description": "{{ page_description|default:'Professional renewable energy analysis platform with specialized tools for wind and solar energy calculations' }}",
+        "url": "https://renewexpert.com{{ request.path }}",
+        "mainEntity": {
+            "@type": "{% block main_entity_type %}SoftwareApplication{% endblock %}",
+            "name": "{{ page_title|default:'RenewExpert' }}",
+            "description": "{{ page_description|default:'Professional renewable energy analysis platform' }}",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web Browser",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            },
+            "creator": {
+                "@type": "Organization",
+                "name": "RenewExpert",
+                "url": "https://renewexpert.com"
+            }
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "RenewExpert",
+            "url": "https://renewexpert.com",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://renewexpert.com/static/images/renewexpert-logo.png"
+            }
+        }
+    }
+    </script>
+    {% endblock %}
+    
+    <!-- CSS -->
+    {% block extra_css %}{% endblock %}
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="/static/css/main.css" as="style">
+    <link rel="preload" href="/static/js/main.js" as="script">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/static/images/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/images/favicon-16x16.png">
+    
+    <!-- Performance Optimization -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="msapplication-TileColor" content="#667eea">
+    
+    <!-- Additional Meta Tags -->
+    {% block extra_meta %}{% endblock %}
+</head>
+<body>
+    <!-- Skip to Main Content for Accessibility -->
+    <a href="#main-content" class="skip-link" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;">Skip to main content</a>
+    
+    <!-- Main Content -->
+    <main id="main-content" role="main">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer role="contentinfo" style="background: #2c3e50; color: white; padding: 20px; text-align: center; margin-top: 40px;">
+        <div class="container">
+            <p>&copy; 2024 RenewExpert. Professional Renewable Energy Analysis Tools.</p>
+            <p>Advanced wind energy analysis, solar power estimation, and renewable energy site assessment.</p>
+            <nav aria-label="Footer navigation">
+                <a href="/" style="color: #3498db; margin: 0 10px;">Home</a>
+                <a href="/wind-farm-energy-estimation/" style="color: #3498db; margin: 0 10px;">Wind Farm Calculator</a>
+                <a href="/solar-pv-energy-estimation/" style="color: #3498db; margin: 0 10px;">Solar PV Calculator</a>
+                <a href="/ice-throw-calculator/" style="color: #3498db; margin: 0 10px;">Ice Throw Calculator</a>
+            </nav>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    {% block extra_js %}{% endblock %}
+    
+    <!-- Analytics and Tracking -->
+    {% block analytics %}{% endblock %}
+</body>
+</html>

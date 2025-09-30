@@ -117,6 +117,19 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Additional locations of static files
+STATICFILES_DIRS = [
+    BASE_DIR / 'apps' / 'coordinate_conversion' / 'static',
+    BASE_DIR / 'apps' / 'ice_throw_calculator' / 'static',
+    BASE_DIR / 'apps' / 'wind_speed_estimation' / 'static',
+    BASE_DIR / 'apps' / 'wind_farm_energy_estimation' / 'static',
+    BASE_DIR / 'apps' / 'solar_pv_energy_estimation' / 'static',
+    BASE_DIR / 'apps' / 'layout_optimization' / 'static',
+]
+
+# Directory where static files will be collected
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 

@@ -4,22 +4,125 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solar PV Energy Estimation - Renewexpert</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
-        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        h1 { color: #333; text-align: center; margin-bottom: 30px; }
-        .back-link { display: inline-block; margin-bottom: 20px; color: #667eea; text-decoration: none; }
-        .coming-soon { text-align: center; color: #666; font-size: 18px; }
-    </style>
+    <link rel="stylesheet" href="/static/solar_pv_energy_estimation/css/style.css">
 </head>
 <body>
     <div class="container">
-        <a href="/" class="back-link">← Back to Home</a>
-        <h1>☀️ Solar PV Energy Estimation</h1>
-        <div class="coming-soon">
-            <p>This app is currently under development.</p>
-            <p>It will provide comprehensive solar PV energy estimation capabilities.</p>
+        <header class="app-header">
+            <div class="back-button">
+                <a href="/" class="back-link">← Back to Home</a>
+            </div>
+            <h1>☀️ Solar PV Energy Estimation</h1>
+            <p>Estimate annual energy production and performance for solar photovoltaic systems</p>
+        </header>
+
+        <div class="estimation-section">
+            <div class="input-section">
+                <h2>Solar PV System Parameters</h2>
+                <div class="estimation-form">
+                    <div class="form-group">
+                        <label for="systemCapacity">System Capacity (kW)</label>
+                        <input type="number" id="systemCapacity" step="0.1" placeholder="e.g., 100" value="100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="panelEfficiency">Panel Efficiency (%)</label>
+                        <input type="number" id="panelEfficiency" step="0.1" placeholder="e.g., 20" value="20">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tiltAngle">Tilt Angle (degrees)</label>
+                        <input type="number" id="tiltAngle" step="1" placeholder="e.g., 30" value="30">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="azimuthAngle">Azimuth Angle (degrees)</label>
+                        <input type="number" id="azimuthAngle" step="1" placeholder="e.g., 180" value="180">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="latitude">Site Latitude (degrees)</label>
+                        <input type="number" id="latitude" step="0.1" placeholder="e.g., 40.7" value="40.7">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="longitude">Site Longitude (degrees)</label>
+                        <input type="number" id="longitude" step="0.1" placeholder="e.g., -74.0" value="-74.0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="irradiance">Annual Solar Irradiance (kWh/m²/year)</label>
+                        <input type="number" id="irradiance" step="10" placeholder="e.g., 1500" value="1500">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="systemLosses">System Losses (%)</label>
+                        <input type="number" id="systemLosses" step="0.1" placeholder="e.g., 15" value="15">
+                    </div>
+                    
+                    <button id="calculateBtn" class="calculate-button">Calculate Solar Energy Production</button>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <h2>Solar Energy Production Results</h2>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Annual Energy Production</h3>
+                        <div class="result-value" id="annualEnergy">-</div>
+                        <div class="result-unit">kWh/year</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Specific Yield</h3>
+                        <div class="result-value" id="specificYield">-</div>
+                        <div class="result-unit">kWh/kWp/year</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Performance Ratio</h3>
+                        <div class="result-value" id="performanceRatio">-</div>
+                        <div class="result-unit">%</div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Capacity Factor</h3>
+                        <div class="result-value" id="capacityFactor">-</div>
+                        <div class="result-unit">%</div>
+                    </div>
+                </div>
+                
+                <div class="detailed-results">
+                    <h3>Performance Analysis</h3>
+                    <div id="detailedResults">
+                        <p>• Enter parameters to see solar energy analysis</p>
+                        <p>• Results include system losses and performance factors</p>
+                        <p>• Specific yield indicates solar resource quality</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>Solar PV Energy Estimation</h2>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3>Specific Yield</h3>
+                    <p>Energy production per installed capacity, indicating solar resource quality and system efficiency.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Performance Ratio</h3>
+                    <p>Ratio of actual energy output to theoretical maximum, accounting for all system losses.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Solar Irradiance</h3>
+                    <p>Amount of solar energy received per unit area, varies by location and weather conditions.</p>
+                </div>
+                <div class="info-card">
+                    <h3>System Losses</h3>
+                    <p>Various losses including inverter efficiency, temperature effects, wiring, and shading.</p>
+                </div>
+            </div>
         </div>
     </div>
+
+    <script src="/static/solar_pv_energy_estimation/js/solar-pv-energy-estimation.js"></script>
 </body>
 </html>

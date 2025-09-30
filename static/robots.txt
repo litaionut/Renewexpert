@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+
+# Allow all search engines to crawl all content
+Disallow: /admin/
+Disallow: /static/admin/
+Disallow: /media/
+Disallow: /venv/
+Disallow: /__pycache__/
+Disallow: /*.pyc$
+Disallow: /*.log$
+Disallow: /db.sqlite3
+
+# Allow access to important files
+Allow: /static/sitemap.xml
+Allow: /static/robots.txt
+Allow: /static/images/
+Allow: /static/css/
+Allow: /static/js/
+
+# Sitemap location
+Sitemap: https://renewexpert.com/static/sitemap.xml
+
+# Crawl delay (optional - adjust based on server capacity)
+Crawl-delay: 1

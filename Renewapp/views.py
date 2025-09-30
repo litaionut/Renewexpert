@@ -111,8 +111,18 @@ def coordinate_conversion(request):
 
 def ice_throw_calculator(request):
     """
-    Serve the Ice Throw Calculator app
+    Serve the Ice Throw Calculator app with SEO context
     """
+    seo_context = {
+        'page_title': 'Ice Throw Calculator | Wind Turbine Safety Zone Analysis - RenewExpert',
+        'page_description': 'Professional ice throw calculator for wind turbines. Calculate ice throw distances, safety zones, and risk assessment for wind turbine installations. Essential tool for wind energy safety planning and compliance.',
+        'page_keywords': 'ice throw calculator, wind turbine safety, ice throw distance, wind turbine safety zone, wind energy safety, ice throw analysis, wind turbine risk assessment, renewable energy safety',
+        'canonical_url': 'https://renewexpert.com/ice-throw-calculator/',
+        'og_title': 'Ice Throw Calculator | Wind Turbine Safety Zone Analysis',
+        'og_description': 'Professional ice throw calculator for wind turbines. Calculate ice throw distances, safety zones, and risk assessment for wind turbine installations.',
+        'og_image': 'https://renewexpert.com/static/images/ice-throw-calculator-og.jpg'
+    }
+    
     app_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'apps', 'ice_throw_calculator', 'index.html')
     with open(app_path, 'r', encoding='utf-8') as f:
         content = f.read()
@@ -129,8 +139,18 @@ def wind_speed_estimation(request):
 
 def wind_farm_energy_estimation(request):
     """
-    Serve the Wind Farm Energy Estimation app
+    Serve the Wind Farm Energy Estimation app with SEO context
     """
+    seo_context = {
+        'page_title': 'Wind Farm Energy Calculator | Annual Energy Production & Capacity Factor Analysis - RenewExpert',
+        'page_description': 'Professional wind farm energy calculator for annual energy production estimation, capacity factor analysis, and wind farm performance optimization. Calculate wake losses, availability factors, and specific yield for wind energy projects.',
+        'page_keywords': 'wind farm energy calculator, wind energy production estimation, wind farm capacity factor, wind energy analysis, wind power calculation, wind farm performance, renewable energy calculator, wind energy tools',
+        'canonical_url': 'https://renewexpert.com/wind-farm-energy-estimation/',
+        'og_title': 'Wind Farm Energy Calculator | Annual Energy Production & Capacity Factor Analysis',
+        'og_description': 'Professional wind farm energy calculator for annual energy production estimation, capacity factor analysis, and wind farm performance optimization.',
+        'og_image': 'https://renewexpert.com/static/images/wind-farm-calculator-og.jpg'
+    }
+    
     app_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'apps', 'wind_farm_energy_estimation', 'index.html')
     with open(app_path, 'r', encoding='utf-8') as f:
         content = f.read()
